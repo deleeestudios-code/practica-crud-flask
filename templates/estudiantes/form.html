@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h2>{{ "Editar estudiante" if modo == "editar" else "Nuevo estudiante" }}</h2>
+
+<form method="post" lang="es" class="bg-white p-4 border rounded mt-3">
+  <div class="mb-3">
+    <label class="form-label">Nombre</label>
+    <input type="text" name="nombre" class="form-control" maxlength="80"
+           value="{{ estudiante.nombre }}" required
+           oninvalid="this.setCustomValidity('Por favor, ingresa el nombre.')"
+           oninput="this.setCustomValidity('')">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Apellido</label>
+    <input type="text" name="apellido" class="form-control" maxlength="80"
+           value="{{ estudiante.apellido }}" required
+           oninvalid="this.setCustomValidity('Por favor, ingresa el apellido.')"
+           oninput="this.setCustomValidity('')">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Correo</label>
+    <input type="text" name="correo" class="form-control" maxlength="120"
+           value="{{ estudiante.correo }}" required
+           oninvalid="this.setCustomValidity('Por favor, ingresa el correo electrónico.')"
+           oninput="this.setCustomValidity('')">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Carrera</label>
+    <select name="carrera_id" class="form-select" required
+            oninvalid="this.setCustomValidity('Por favor, selecciona una carrera.')"
+            oninput="this.setCustomValidity('')">
+      <option value="">Seleccione una carrera</option>
+      {% for c in carreras %}
+        <option value="{{ c.id }}" {% if estudiante.carrera_id|string == c.id|string %}selected{% endif %}>
+          {{ c.nombre }}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+  <button type="submit" class="btn btn-success">Guardar</button>
+  <a href="/estudiantes" class="btn btn-secondary">Volver</a>
+</form>
+{% endblock %}

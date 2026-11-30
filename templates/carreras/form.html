@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h2>{{ "Editar carrera" if modo == "editar" else "Nueva carrera" }}</h2>
+
+<form method="post" lang="es" class="bg-white p-4 border rounded mt-3">
+  <div class="mb-3">
+    <label class="form-label">Nombre</label>
+    <input type="text" name="nombre" class="form-control" maxlength="100"
+           value="{{ carrera.nombre }}" required
+           oninvalid="this.setCustomValidity('Por favor, completa el nombre de la carrera.')"
+           oninput="this.setCustomValidity('')">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Descripción</label>
+    <textarea name="descripcion" class="form-control" rows="3" maxlength="255" required
+              oninvalid="this.setCustomValidity('Por favor, ingresa la descripción de la carrera.')"
+              oninput="this.setCustomValidity('')">{{ carrera.descripcion }}</textarea>
+  </div>
+  <button type="submit" class="btn btn-success">Guardar</button>
+  <a href="/carreras" class="btn btn-secondary">Volver</a>
+</form>
+{% endblock %}

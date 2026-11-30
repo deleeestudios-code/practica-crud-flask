@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Estudiantes</h2>
+  <a href="/estudiantes/nuevo" class="btn btn-primary">Nuevo estudiante</a>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+  <div class="col-md-5">
+    <input type="text" name="buscar" class="form-control" placeholder="Buscar por apellido o correo" value="{{ buscar }}">
+  </div>
+  <div class="col-md-4">
+    <select name="carrera_id" class="form-select">
+      <option value="">Todas las carreras</option>
+      {% for c in carreras %}
+        <option value="{{ c.id }}" {% if carrera_id == c.id %}selected{% endif %}>{{ c.nombre }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-3">
+    <button type="submit" class="btn btn-primary">Buscar</button>
+    <a href="/estudiantes" class="btn btn-secondary">Limpiar</a>
+  </div>
+</form>
+
+<table class="table table-bordered table-striped bg-white">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Apellido</th>
+      <th>Nombre</th>
+      <th>Correo</th>
+      <th>Carrera</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for e in estudiantes %}
+    <tr>
+      <td>{{ e.id }}</td>
+      <td>{{ e.apellido }}</td>
+      <td>{{ e.nombre }}</td>
+      <td>{{ e.correo }}</td>
+      <td>{{ e.carrera_nombre }}</td>
+      <td>
+        <a href="/estudiantes/{{ e.id }}/editar" class="btn btn-sm btn-warning">Editar</a>
+        <form action="/estudiantes/{{ e.id }}/eliminar" method="post" class="d-inline"
+              onsubmit="return confirm('¿Eliminar estudiante?');">
+          <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr>
+      <td colspan="6" class="text-center">Sin estudiantes registrados.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% if total_paginas > 1 %}
+<div class="d-flex justify-content-center gap-2 mt-3">
+  {% if pagina > 1 %}
+    <a class="btn btn-outline-primary btn-sm"
+       href="/estudiantes?pagina={{ pagina - 1 }}&buscar={{ buscar }}&carrera_id={{ carrera_id or '' }}">Anterior</a>
+  {% endif %}
+
+  <span class="align-self-center">Página {{ pagina }} de {{ total_paginas }}</span>
+
+  {% if pagina < total_paginas %}
+    <a class="btn btn-outline-primary btn-sm"
+       href="/estudiantes?pagina={{ pagina + 1 }}&buscar={{ buscar }}&carrera_id={{ carrera_id or '' }}">Siguiente</a>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}
